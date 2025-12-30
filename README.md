@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Google Login App
+
+A Next.js application with Google Sign-In authentication.
+
+## Features
+
+- User login with Google
+- Display user profile (name, email, photo)
+- Logout functionality
+- Protected routes
+
+## Tech Stack
+
+- Next.js 16
+- TypeScript
+- Tailwind CSS
+- NextAuth.js
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone the repository
 
 ```bash
+git clone https://github.com/ralucavulturdev/ralucaGoogleLogin
+cd ralucaGoogleLogin
+
+2. Install dependencies
+
+npm install
+
+3. Set up environment variables
+
+Create a .env.local file in the root directory.
+
+Option A: Request credentials (I can send you the .env.local)
+
+Contact me to receive the .env.local file and I'll add you as a test user.
+
+Option B: Set up your own Google OAuth
+
+1. Go to https://console.cloud.google.com
+2. Click "Select a project" → "New Project" → Enter a name → "Create"
+3. In the left sidebar, go to APIs & Services → Google Auth Platform
+4. Click "Get Started" and fill in:
+  - App name: Google Login App
+  - User support email: your email
+  - Audience: External
+  - Developer contact email: your email
+5. Continue through the wizard (defaults are fine)
+6. Under "Test users", add your own email address
+7. Go to Credentials in the left sidebar
+8. Click + Create Credentials → OAuth client ID
+9. Select Web application and add:
+  - Authorized JavaScript origins: http://localhost:3000
+  - Authorized redirect URIs: http://localhost:3000/api/auth/callback/google
+10. Click "Create" and copy your Client ID and Client Secret
+
+Then create .env.local:
+
+GOOGLE_CLIENT_ID=your_client_id
+GOOGLE_CLIENT_SECRET=your_client_secret
+NEXTAUTH_SECRET=any_random_string_here
+NEXTAUTH_URL=http://localhost:3000
+
+4. Run the development server
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+5. Open the app
+
+Visit http://localhost:3000 in your browser.
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
