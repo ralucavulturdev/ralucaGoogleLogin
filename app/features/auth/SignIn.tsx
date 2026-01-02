@@ -1,21 +1,22 @@
 'use client';
 import { GoogleIcon } from '@/app/components/GoogleIcon';
 import { Loading } from '@/app/components/Loading';
-import { signIn, useSession } from 'next-auth/react';
+import { useAuth } from '@/lib/AuthContext';
+
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 
 export const SignIn = () => {
-  const { data: session, status } = useSession();
+  const { user, loading, signInWithGoogle } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
-    if (session) {
+    if (user) {
       router.push('/profile');
     }
-  }, [session, router]);
+  }, [user, router]);
 
-  if (status === 'loading') {
+  if (loading) {
     return <Loading />;
   }
 
@@ -27,7 +28,7 @@ export const SignIn = () => {
           <p className='mt-2'>Sign in to continue</p>
         </div>
         <button
-          onClick={() => signIn('google')}
+          onClick={signInWithGoogle}
           className='flex items-center justify-center gap-3 bg-blue-500 hover:bg-blue-600  font-medium py-2 px-4 rounded-lg transition-colors '
         >
           <div className='bg-white p-2 rounded'>
